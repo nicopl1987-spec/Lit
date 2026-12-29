@@ -1,0 +1,331 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic 4-theme reading system: Light, Sepia, Night, OLED */
+:root,
+html[data-theme="light"] {
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f2f0eb;
+  --bg-overlay: rgba(26, 25, 24, 0.42);
+  --bg-glass: rgba(250, 249, 246, 0.9);
+  --text-primary: #1a1918;
+  --text-secondary: #5c5852;
+  --text-muted: #847e76;
+  --border-subtle: rgba(26, 25, 24, 0.09);
+  --border-strong: rgba(26, 25, 24, 0.16);
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  --accent-text: #ffffff;
+  --word-active-bg: rgba(29, 78, 216, 0.16);
+  --word-active-text: #1e3a8a;
+  --word-saved-underline: rgba(29, 78, 216, 0.45);
+  --highlight-bg: rgba(245, 158, 11, 0.25);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.1);
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.12);
+  --shadow-sheet: 0 -10px 40px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 2px 12px rgba(26, 25, 24, 0.06);
+  --cover-shadow: 0 8px 20px rgba(26, 25, 24, 0.14);
+}
+
+html[data-theme="sepia"] {
+  --bg-canvas: #f4ecd8;
+  --bg-surface: #fbf5e7;
+  --bg-surface-alt: #e9dec4;
+  --bg-overlay: rgba(59, 47, 32, 0.46);
+  --bg-glass: rgba(244, 236, 216, 0.92);
+  --text-primary: #33271a;
+  --text-secondary: #68543d;
+  --text-muted: #8c765a;
+  --border-subtle: rgba(59, 47, 32, 0.12);
+  --border-strong: rgba(59, 47, 32, 0.22);
+  --accent: #9a4d1e;
+  --accent-hover: #7c3c15;
+  --accent-soft: rgba(154, 77, 30, 0.12);
+  --accent-text: #fffdf7;
+  --word-active-bg: rgba(154, 77, 30, 0.18);
+  --word-active-text: #6b310d;
+  --word-saved-underline: rgba(154, 77, 30, 0.48);
+  --highlight-bg: rgba(217, 119, 6, 0.26);
+  --danger: #a62b1f;
+  --danger-soft: rgba(166, 43, 31, 0.1);
+  --success: #2f6f3e;
+  --success-soft: rgba(47, 111, 62, 0.12);
+  --warning: #92400e;
+  --warning-soft: rgba(146, 64, 14, 0.14);
+  --shadow-sheet: 0 -10px 40px rgba(40, 28, 12, 0.18);
+  --shadow-card: 0 2px 12px rgba(59, 47, 32, 0.08);
+  --cover-shadow: 0 8px 22px rgba(59, 47, 32, 0.2);
+}
+
+html[data-theme="night"] {
+  --bg-canvas: #161b22;
+  --bg-surface: #1f2630;
+  --bg-surface-alt: #28313e;
+  --bg-overlay: rgba(0, 0, 0, 0.62);
+  --bg-glass: rgba(22, 27, 34, 0.9);
+  --text-primary: #e4e8ee;
+  --text-secondary: #9aa6b5;
+  --text-muted: #6f7c8c;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --accent-text: #0f172a;
+  --word-active-bg: rgba(96, 165, 250, 0.25);
+  --word-active-text: #dbeafe;
+  --word-saved-underline: rgba(96, 165, 250, 0.52);
+  --highlight-bg: rgba(251, 191, 36, 0.22);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --shadow-sheet: 0 -12px 48px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --cover-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="oled"] {
+  --bg-canvas: #000000;
+  --bg-surface: #0f1013;
+  --bg-surface-alt: #181a1f;
+  --bg-overlay: rgba(0, 0, 0, 0.78);
+  --bg-glass: rgba(0, 0, 0, 0.92);
+  --text-primary: #eaeaea;
+  --text-secondary: #98989f;
+  --text-muted: #68686f;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --accent: #7da2ff;
+  --accent-hover: #a5bfff;
+  --accent-soft: rgba(125, 162, 255, 0.16);
+  --accent-text: #05070c;
+  --word-active-bg: rgba(125, 162, 255, 0.26);
+  --word-active-text: #edf2ff;
+  --word-saved-underline: rgba(125, 162, 255, 0.55);
+  --highlight-bg: rgba(251, 191, 36, 0.22);
+  --danger: #ff7b7b;
+  --danger-soft: rgba(255, 123, 123, 0.15);
+  --success: #5ce089;
+  --success-soft: rgba(92, 224, 137, 0.14);
+  --warning: #ffd166;
+  --warning-soft: rgba(255, 209, 102, 0.14);
+  --shadow-sheet: 0 -12px 48px rgba(0, 0, 0, 0.85);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.65);
+  --cover-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms ease, color 180ms ease;
+    overscroll-behavior-y: none;
+  }
+
+  html[data-theme="night"] body,
+  html[data-theme="oled"] body {
+    letter-spacing: 0.008em;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-ui {
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+.font-reader-lora {
+  font-family: "Lora", Georgia, serif;
+}
+
+.font-reader-source {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.font-reader-manrope {
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.font-reader-mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.font-mono-num {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Interactive word styling inside reader */
+.reader-word {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0 1px;
+  margin: 0 -1px;
+  transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reader-word:hover {
+  background-color: var(--accent-soft);
+}
+
+.reader-word-active {
+  background-color: var(--word-active-bg) !important;
+  color: var(--word-active-text) !important;
+}
+
+.reader-word-saved {
+  text-decoration: underline;
+  text-decoration-color: var(--word-saved-underline);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* Subtle animations */
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 160ms ease forwards;
+}
+
+.animate-drawer-left {
+  animation: drawer-left 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-right {
+  animation: drawer-right 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom flashcard 3D flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle custom range slider */
+input[type="range"].lectora-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--border-strong);
+  outline: none;
+}
+
+input[type="range"].lectora-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].lectora-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

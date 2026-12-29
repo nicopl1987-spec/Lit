@@ -1,0 +1,6 @@
+{
+  "name": "Lectora — Умная читалка книг",
+  "description": "Читалка книг в стиле Smart Book с мгновенным переводом слов по нажатию, офлайн-пакетами словарей, озвучкой TTS, контекстным ИИ-переводом, словарём, экспортом Anki CSV и тренажёром SM-2.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
